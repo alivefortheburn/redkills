@@ -10,7 +10,7 @@
 }
 
 html, body {
-  height: 100%;
+  min-height: 100%;
   background: #000000;
   color: #ffffff;
   overflow-x: hidden;
@@ -26,19 +26,21 @@ html, body {
   pointer-events: none;
 }
 
-/* Enter screen */
+/* Opening screen */
 #enter-screen {
   position: fixed;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.25rem;
   background: transparent;
   z-index: 20;
   transition: opacity 1s ease;
 }
 
-#enter-btn {
+.enter-choice {
   font-size: 1.5rem;
   cursor: pointer;
   color: #ffffff;
@@ -76,6 +78,7 @@ html, body {
   z-index: 5;
   opacity: 0;
   transition: opacity 1s ease;
+  pointer-events: none;
 }
 
 #site-header img {
@@ -83,18 +86,27 @@ html, body {
   max-width: 160px;
 }
 
-/* Gallery */
+/* Back buttons for main sections */
+.section-back-btn {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #ffffff;
+  z-index: 10;
+}
+
+/* Clothes gallery */
 #gallery {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
   padding: 190px 0 60px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1s ease;
   position: relative;
   z-index: 2;
+  transition: opacity 1s ease;
 }
 
 .gallery-item {
@@ -102,7 +114,7 @@ html, body {
   cursor: pointer;
 }
 
-/* Detail view */
+/* Clothing detail views */
 .detail-view {
   position: fixed;
   inset: 0;
@@ -113,8 +125,6 @@ html, body {
   align-items: center;
   justify-content: flex-start;
   padding: 130px 1rem 2rem;
-  opacity: 0;
-  pointer-events: none;
   transition: opacity 1s ease;
   z-index: 8;
 }
@@ -123,7 +133,7 @@ html, body {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  font-size: 1.5rem;
+  font-size: 1rem;
   cursor: pointer;
   color: #ffffff;
 }
@@ -169,7 +179,100 @@ html, body {
   color: #ffffff;
 }
 
-/* Visible / hidden states (JS always sets exactly one) */
+/* Music gallery */
+#music-gallery {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 1.5rem 60px;
+  z-index: 2;
+  transition: opacity 1s ease;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.album-item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.album-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Album article pop-up */
+#album-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 12;
+  transition: opacity 0.3s ease;
+}
+
+.album-modal-content {
+  position: relative;
+  width: 70vw;
+  height: 70vh;
+  max-width: 850px;
+  background: #000000;
+  color: #ffffff;
+  padding: 3.5rem 2rem 2rem;
+  border: 1px solid #333333;
+}
+
+#album-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.album-article-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+#album-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+#album-article {
+  color: #ffffff;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  font-weight: normal;
+  white-space: pre-wrap;
+}
+
+/* Visible / hidden states */
 .visible {
   opacity: 1 !important;
   pointer-events: auto !important;
@@ -178,4 +281,21 @@ html, body {
 .hidden {
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  #music-gallery {
+    padding: 120px 1rem 40px;
+  }
+
+  .album-grid {
+    gap: 0.75rem;
+  }
+
+  .album-modal-content {
+    width: 88vw;
+    height: 75vh;
+    padding: 3rem 1.25rem 1.5rem;
+  }
 }
