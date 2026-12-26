@@ -177,7 +177,7 @@ const logoScreen = document.getElementById('logo-screen');
 const siteHeader = document.getElementById('site-header');
 const gallery = document.getElementById('gallery');
 const bgMusic = document.getElementById('bg-music');
-bgMusic.volume = 0.75;
+bgMusic.volume = 0.60;
 
 function showEl(el) {
   el.classList.remove('hidden');
