@@ -5,6 +5,8 @@ document.body.prepend(starCanvas);
 
 const ctx = starCanvas.getContext('2d');
 let stars = [];
+let shootingStar = null;
+let nextShootingStarTime = 0;
 
 function resizeStars() {
   const pixelRatio = window.devicePixelRatio || 1;
@@ -18,7 +20,7 @@ function resizeStars() {
   ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
   const starCount = Math.floor(
-    (window.innerWidth * window.innerHeight) / 2500
+    (window.innerWidth * window.innerHeight) / 1500
   );
 
   stars = Array.from({ length: starCount }, () => ({
@@ -31,29 +33,139 @@ function resizeStars() {
   }));
 }
 
+// Create one randomized shooting star
+function createShootingStar() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  // Random starting position near the top or sides
+  const startFromTop = Math.random() < 0.65;
+
+  const startX = startFromTop
+    ? Math.random() * width
+    : Math.random() < 0.5 ? -30 : width + 30;
+
+  const startY = startFromTop
+    ? -30
+    : Math.random() * height * 0.65;
+
+  // Random diagonal direction
+  const angle = Math.random() * 0.55 + 0.35;
+
+  const direction = startX > width ? -1 : 1;
+
+  shootingStar = {
+    x: startX,
+    y: startY,
+    vx: Math.cos(angle) * direction,
+    vy: Math.sin(angle),
+    speed: Math.random() * 5 + 5,
+    length: Math.random() * 65 + 45,
+    opacity: 0,
+    age: 0,
+    duration: 65
+  };
+}
+
+// Schedule the next shooting star
+function scheduleNextShootingStar() {
+  nextShootingStarTime =
+    performance.now() + (Math.random() * 5000 + 5000);
+}
+
+// Draw and animate shooting star
+function animateShootingStar() {
+  if (!shootingStar) return;
+
+  const star = shootingStar;
+
+  star.age++;
+
+  // Smooth fade in and fade out
+  const fadeIn = Math.min(star.age / 10, 1);
+  const fadeOut = Math.min((star.duration - star.age) / 15, 1);
+
+  star.opacity = Math.max(0, Math.min(fadeIn, fadeOut));
+
+  // Move shooting star
+  star.x += star.vx * star.speed;
+  star.y += star.vy * star.speed;
+
+  // Draw fading tail
+  const tailX = star.x - star.vx * star.length;
+  const tailY = star.y - star.vy * star.length;
+
+  const gradient = ctx.createLinearGradient(
+    tailX,
+    tailY,
+    star.x,
+    star.y
+  );
+
+  gradient.addColorStop(0, 'rgba(255,255,255,0)');
+  gradient.addColorStop(0.7, `rgba(255,255,255,${star.opacity * 0.25})`);
+  gradient.addColorStop(1, `rgba(255,255,255,${star.opacity})`);
+
+  ctx.beginPath();
+  ctx.moveTo(tailX, tailY);
+  ctx.lineTo(star.x, star.y);
+
+  ctx.strokeStyle = gradient;
+  ctx.lineWidth = 1.2;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Small bright star at the front
+  ctx.beginPath();
+  ctx.arc(star.x, star.y, 1.4, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(255,255,255,${star.opacity})`;
+  ctx.fill();
+
+  // Remove when finished or outside screen
+  if (
+    star.age >= star.duration ||
+    star.x < -150 ||
+    star.x > window.innerWidth + 150 ||
+    star.y > window.innerHeight + 150
+  ) {
+    shootingStar = null;
+    scheduleNextShootingStar();
+  }
+}
+
 function animateStars() {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
   const time = performance.now() * 0.001;
 
+  // Existing twinkling stars
   stars.forEach(star => {
-    // Faster, more noticeable, but still smooth twinkling
     const twinkle =
       0.08 +
       0.92 * ((Math.sin(time * star.speed * 3 + star.phase) + 1) / 2);
 
+    const opacity = Math.min(1, star.brightness * twinkle * 1.25);
+
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
 
-  const opacity = Math.min(1, star.brightness * twinkle * 1.25);
-  ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+    ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
     ctx.fill();
   });
+
+  // Start a new shooting star when scheduled
+  if (!shootingStar && performance.now() >= nextShootingStarTime) {
+    createShootingStar();
+  }
+
+  // Animate the current shooting star
+  animateShootingStar();
 
   requestAnimationFrame(animateStars);
 }
 
 resizeStars();
+scheduleNextShootingStar();
 animateStars();
 
 window.addEventListener('resize', resizeStars);
