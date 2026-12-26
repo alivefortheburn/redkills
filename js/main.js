@@ -18,7 +18,7 @@ function resizeStars() {
   ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
   const starCount = Math.floor(
-    (window.innerWidth * window.innerHeight) / 1800
+    (window.innerWidth * window.innerHeight) / 2500
   );
 
   stars = Array.from({ length: starCount }, () => ({
@@ -45,7 +45,8 @@ function animateStars() {
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
 
-    ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness * twinkle})`;
+  const opacity = Math.min(1, star.brightness * twinkle * 1.25);
+  ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
     ctx.fill();
   });
 
