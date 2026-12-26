@@ -1,3 +1,5 @@
+
+/* Global */
 * {
   margin: 0;
   padding: 0;
@@ -9,7 +11,8 @@
 
 html, body {
   height: 100%;
-  background: #fff;
+  background: #000000;
+  color: #ffffff;
   overflow-x: hidden;
 }
 
@@ -20,13 +23,15 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: #000000;
   z-index: 20;
   transition: opacity 1s ease;
 }
+
 #enter-btn {
   font-size: 1.5rem;
   cursor: pointer;
+  color: #ffffff;
 }
 
 /* Intro logo */
@@ -36,12 +41,13 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: #000000;
   opacity: 0;
   z-index: 15;
   transition: opacity 1.5s ease;
   pointer-events: none;
 }
+
 #logo-screen img {
   display: block;
   max-width: 300px;
@@ -61,6 +67,7 @@ html, body {
   opacity: 0;
   transition: opacity 1s ease;
 }
+
 #site-header img {
   display: block;
   max-width: 160px;
@@ -77,6 +84,7 @@ html, body {
   pointer-events: none;
   transition: opacity 1s ease;
 }
+
 .gallery-item {
   max-width: 90%;
   cursor: pointer;
@@ -86,7 +94,8 @@ html, body {
 .detail-view {
   position: fixed;
   inset: 0;
-  background: #fff;
+  background: #000000;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -97,13 +106,16 @@ html, body {
   transition: opacity 1s ease;
   z-index: 8;
 }
+
 .back-btn {
   position: absolute;
   top: 1rem;
   left: 1rem;
   font-size: 1.5rem;
   cursor: pointer;
+  color: #ffffff;
 }
+
 .detail-photos {
   display: flex;
   overflow-x: auto;
@@ -112,6 +124,7 @@ html, body {
   max-width: 600px;
   max-height: 78vh;
 }
+
 .detail-photo {
   scroll-snap-align: center;
   max-height: 78vh;
@@ -119,24 +132,29 @@ html, body {
   object-fit: contain;
   flex-shrink: 0;
 }
+
 .detail-dots {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
 .dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ccc;
+  background: #555555;
 }
+
 .dot.active {
-  background: #000;
+  background: #ffffff;
 }
+
 .detail-description {
   margin-top: 1rem;
   text-align: center;
   line-height: 1.6;
+  color: #ffffff;
 }
 
 /* Visible / hidden states (JS always sets exactly one) */
@@ -144,6 +162,7 @@ html, body {
   opacity: 1 !important;
   pointer-events: auto !important;
 }
+
 .hidden {
   opacity: 0 !important;
   pointer-events: none !important;
