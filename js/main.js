@@ -1,3 +1,4 @@
+
 // Star background animation
 const starCanvas = document.createElement('canvas');
 starCanvas.id = 'star-background';
@@ -200,7 +201,6 @@ function showSection(section) {
   showEl(siteHeader);
 
   if (section === 'clothes') {
-    // Reset clothes gallery to the top every time it is selected
     window.scrollTo(0, 0);
 
     showEl(gallery);
@@ -208,7 +208,6 @@ function showSection(section) {
   }
 
   if (section === 'music') {
-    // Keep the music page at the top and prevent leftover clothes scroll
     window.scrollTo(0, 0);
 
     showEl(musicGallery);
@@ -230,7 +229,7 @@ document.querySelectorAll('.enter-choice').forEach(choice => {
     hideEl(clothesBack);
     hideEl(musicBack);
 
-    // Start the music only if it is not already playing
+    // Start music only if it is not already playing
     if (bgMusic.paused) {
       bgMusic.play();
     }
@@ -270,6 +269,7 @@ document.querySelectorAll('.gallery-item').forEach(item => {
     hideEl(clothesBack);
 
     photos.scrollLeft = 0;
+
     dots.forEach((dot, i) => {
       dot.classList.toggle('active', i === 0);
     });
@@ -329,13 +329,78 @@ document.querySelectorAll('.detail-view').forEach(view => {
 });
 
 
-// Album cover -> open its article pop-up
+// =====================================================
+// ALBUM ARTICLES
+// EDIT THE TITLES AND BODY TEXT BELOW
+// Each album has its own title and body.
+// =====================================================
+
+const albumArticles = {
+  saysosays: {
+    title: 'saysosays',
+    body: `Write your saysosays article here.
+
+You can write multiple paragraphs.
+
+Just leave a blank line between paragraphs.`
+  },
+
+  funhouse: {
+    title: 'funhouse',
+    body: `Write your funhouse article here.
+
+You can write multiple paragraphs.
+
+Just leave a blank line between paragraphs.`
+  },
+
+  culture: {
+    title: 'culture',
+    body: `Write your culture article here.
+
+You can write multiple paragraphs.
+
+Just leave a blank line between paragraphs.`
+  },
+
+  '1oneam': {
+    title: '1oneam',
+    body: `Write your 1oneam article here.
+
+You can write multiple paragraphs.
+
+Just leave a blank line between paragraphs.`
+  },
+
+  kuru: {
+    title: 'kuru',
+    body: `Write your kuru article here.
+
+You can write multiple paragraphs.
+
+Just leave a blank line between paragraphs.`
+  },
+
+  halo: {
+    title: 'halo',
+    body: `Write your halo article here.
+
+You can write multiple paragraphs.
+
+Just leave a blank line between paragraphs.`
+  }
+};
+
+
+// Album cover -> open its unique article pop-up
 document.querySelectorAll('.album-item').forEach(item => {
   item.addEventListener('click', () => {
-    const title = item.dataset.title;
+    const article = albumArticles[item.dataset.title];
 
-    albumTitle.textContent = title;
-    albumArticle.textContent = 'filler';
+    if (article) {
+      albumTitle.textContent = article.title;
+      albumArticle.textContent = article.body;
+    }
 
     showEl(albumModal);
   });
