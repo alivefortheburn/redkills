@@ -1,4 +1,3 @@
-
 // Star background animation
 const starCanvas = document.createElement('canvas');
 starCanvas.id = 'star-background';
@@ -50,6 +49,7 @@ function createShootingStar() {
     : Math.random() * height * 0.65;
 
   const angle = Math.random() * 0.55 + 0.35;
+
   const direction = startX > width ? -1 : 1;
 
   shootingStar = {
@@ -191,45 +191,75 @@ function hideEl(el) {
   el.classList.add('hidden');
 }
 
+// Tracks whether the user has made their first section selection
+let hasMadeFirstSelection = false;
+let introInProgress = false;
 
-// Choose clothes or music
+// Show the selected section
+function showSection(section) {
+  showEl(siteHeader);
+
+  if (section === 'clothes') {
+    // Reset clothes gallery to the top every time it is selected
+    window.scrollTo(0, 0);
+
+    showEl(gallery);
+    showEl(clothesBack);
+  }
+
+  if (section === 'music') {
+    // Keep the music page at the top and prevent leftover clothes scroll
+    window.scrollTo(0, 0);
+
+    showEl(musicGallery);
+    showEl(musicBack);
+  }
+}
+
+// Clothes or music selection
 document.querySelectorAll('.enter-choice').forEach(choice => {
   choice.addEventListener('click', () => {
+    if (introInProgress) return;
+
     const selectedSection = choice.dataset.section;
 
     hideEl(enterScreen);
 
-    // Start music only if it is not already playing.
-    // Returning to the opening screen will not restart it.
+    hideEl(gallery);
+    hideEl(musicGallery);
+    hideEl(clothesBack);
+    hideEl(musicBack);
+
+    // Start the music only if it is not already playing
     if (bgMusic.paused) {
-      bgMusic.play().catch(error => {
-        console.log('Audio playback could not start:', error);
-      });
+      bgMusic.play();
     }
 
-    // Same logo animation and timing as the original website.
-    logoScreen.style.opacity = 1;
+    // Only show the logo intro on the first selection
+    if (!hasMadeFirstSelection) {
+      hasMadeFirstSelection = true;
+      introInProgress = true;
 
-    setTimeout(() => {
-      logoScreen.style.opacity = 0;
-    }, 2000);
+      logoScreen.style.opacity = 1;
 
-    setTimeout(() => {
-      showEl(siteHeader);
+      setTimeout(() => {
+        logoScreen.style.opacity = 0;
+      }, 2000);
 
-      if (selectedSection === 'clothes') {
-        showEl(gallery);
-        showEl(clothesBack);
-      } else if (selectedSection === 'music') {
-        showEl(musicGallery);
-        showEl(musicBack);
-      }
-    }, 3500);
+      setTimeout(() => {
+        showSection(selectedSection);
+        introInProgress = false;
+      }, 3500);
+
+    } else {
+      // Later selections skip the logo animation
+      showSection(selectedSection);
+    }
   });
 });
 
 
-// Clothes gallery -> open matching clothing detail
+// Gallery item -> open its matching clothing detail view
 document.querySelectorAll('.gallery-item').forEach(item => {
   item.addEventListener('click', () => {
     const target = document.getElementById(item.dataset.detail);
@@ -240,9 +270,8 @@ document.querySelectorAll('.gallery-item').forEach(item => {
     hideEl(clothesBack);
 
     photos.scrollLeft = 0;
-
-    dots.forEach((dot, index) => {
-      dot.classList.toggle('active', index === 0);
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === 0);
     });
 
     showEl(target);
@@ -250,37 +279,42 @@ document.querySelectorAll('.gallery-item').forEach(item => {
 });
 
 
-// Clothing detail -> return to clothes gallery
+// Clothing detail back -> return to clothes gallery
 document.querySelectorAll('.detail-view .back-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     hideEl(btn.closest('.detail-view'));
+
     showEl(gallery);
     showEl(clothesBack);
   });
 });
 
 
-// Clothes gallery -> return to opening screen
+// Clothes section back -> opening screen
 clothesBack.addEventListener('click', () => {
   hideEl(gallery);
   hideEl(clothesBack);
   hideEl(siteHeader);
 
+  window.scrollTo(0, 0);
+
   showEl(enterScreen);
 });
 
 
-// Music gallery -> return to opening screen
+// Music section back -> opening screen
 musicBack.addEventListener('click', () => {
   hideEl(musicGallery);
   hideEl(musicBack);
   hideEl(siteHeader);
 
+  window.scrollTo(0, 0);
+
   showEl(enterScreen);
 });
 
 
-// Update clothing detail dots as the user swipes
+// Update clothing dots as the user swipes
 document.querySelectorAll('.detail-view').forEach(view => {
   const photos = view.querySelector('.detail-photos');
   const dots = view.querySelectorAll('.dot');
@@ -295,41 +329,26 @@ document.querySelectorAll('.detail-view').forEach(view => {
 });
 
 
-// Album article placeholder content
-const albumArticles = {
-  saysosays: 'filler',
-  funhouse: 'filler',
-  culture: 'filler',
-  '1oneam': 'filler',
-  kuru: 'filler',
-  halo: 'filler'
-};
-
-
 // Album cover -> open its article pop-up
 document.querySelectorAll('.album-item').forEach(item => {
   item.addEventListener('click', () => {
     const title = item.dataset.title;
 
     albumTitle.textContent = title;
-    albumArticle.textContent = albumArticles[title] || 'filler';
-
-    // Start article at the top every time it opens.
-    document.querySelector('.album-article-scroll').scrollTop = 0;
+    albumArticle.textContent = 'filler';
 
     showEl(albumModal);
   });
 });
 
 
-// X button -> close article and return to music grid
+// Close album pop-up -> return to music grid
 albumModalClose.addEventListener('click', () => {
   hideEl(albumModal);
 });
 
 
-// Stop audio when the user leaves the tab,
-// resume it when they return if it was playing.
+// Stop audio when user leaves/tabs out, resume when they return
 let wasPlaying = false;
 
 document.addEventListener('visibilitychange', () => {
@@ -337,8 +356,6 @@ document.addEventListener('visibilitychange', () => {
     wasPlaying = !bgMusic.paused;
     bgMusic.pause();
   } else if (wasPlaying) {
-    bgMusic.play().catch(error => {
-      console.log('Audio playback could not resume:', error);
-    });
+    bgMusic.play();
   }
 });
