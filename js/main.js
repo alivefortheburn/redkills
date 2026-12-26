@@ -59,7 +59,7 @@ function createShootingStar() {
     y: startY,
     vx: Math.cos(angle) * direction,
     vy: Math.sin(angle),
-    speed: Math.random() * 5 + 5,
+    speed: Math.random() * 2.5 + 2.5,
     length: Math.random() * 65 + 45,
     opacity: 0,
     age: 0,
