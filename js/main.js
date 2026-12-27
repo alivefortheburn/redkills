@@ -381,7 +381,7 @@ Speaking of Spoof: The rappers on this tape range from mythic pulls from tdf’s
 There is one stretch, about halfway through CULTURE, that will break most brains on impact: the suite of skull-crushing, no-Auto-Tune tracks helmed by wildkarduno, Smokingskul and thr33, whose raucous Chemistry brings to mind an image of Ed, Edd n Eddy. It’s all gnarly, chattering 808s and scalding, sermon-esque raps that might grate on your ears but also would’ve made DMX proud. Zoomer genre taxonomists often call it “dark plugg,” although in a Fader interview, tdf dismissed that name for it entirely. However you categorize it, his work on these five beats is wonderfully disgusting, particularly “Cassava Leaf,” which sounds like entering the eye of a malware storm. Just when you thought tdf’s bag was pillowy, post-Pi’erre bliss, he inspires thr33 to release his inhibitions and full-on black out: “tdf beat, you know I’m finna preach.” Even though CULTURE is all about setting a mood, it also showcases the rising producer’s tantalizing range.`
   },
 
-  '1oneam': {
+  'mia': {
     title: '#mia by skaiwater',
     body: `The British crooner’s new mini-album builds on the heartache of their breakout LP with an evocative meld of rap-rock electronica.
 
