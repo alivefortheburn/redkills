@@ -66,8 +66,8 @@ function createShootingStar() {
   };
 }
 
-// Schedule the next shooting star
-function scheduleNextShootingStar() {
+// SChedule the next shooting star
+function sCheduleNextShootingStar() {
   nextShootingStarTime =
     performance.now() + (Math.random() * 5000 + 5000);
 }
@@ -123,7 +123,7 @@ function animateShootingStar() {
     star.y > window.innerHeight + 150
   ) {
     shootingStar = null;
-    scheduleNextShootingStar();
+    sCheduleNextShootingStar();
   }
 }
 
@@ -156,7 +156,7 @@ function animateStars() {
 }
 
 resizeStars();
-scheduleNextShootingStar();
+sCheduleNextShootingStar();
 animateStars();
 
 window.addEventListener('resize', resizeStars);
@@ -337,21 +337,31 @@ document.querySelectorAll('.detail-view').forEach(view => {
 
 const albumArticles = {
   saysosays: {
-    title: 'saysosays',
-    body: `Write your saysosays article here.
+    title: 'Sayso Says by Che',
+    body: `The Atlanta rapper delivers escapist party anthems whose dense, maximalist sound masks a slightly hollow perspective.
 
-You can write multiple paragraphs.
+Nonstop mind-numbing livestreams, engagement farming YouTube series, and infinite scrolling: These are the innovations of an internet-brain-rotted generation that craves constant stimuli. Che, newly 18, understands this. Since his first album, closed captions, the rapper has capitalized on this knowledge by eliminating all empty space in his music, crafting dense, wall-of-sound orChestration that leaves no room to breathe. On his riot-inducing new album, Sayso Says, he delivers escapist party anthems whose maximalist sound masks a slightly hollow perspective.
 
-Just leave a blank line between paragraphs.`
+With the help of usual partner in crime natexco and a few other degenerates, Che architects glitchy, fast-paced textures designed to spike dopamine and fend off melatonin with reckless disregard for the impending crash. It feels like being invited to your friend’s house when their parents are away for a weekend. Che abuses the freedom and loads up FL Studio with every erratic plugin, dizzying instrument, and obscure reference he can get his hands on. Listen to the scattered array of synths on “NUNCA HACER COCAINA,” which, in a different environment, could make up the quirkiest text tone ever. Or “GET NAKED,” where a Japanese vocaloid sample hangs in the background and goads Che on as he teases plebeians for eating catfish. Over 17 tracks, it all adds up to a lot to process, but processing isn’t the goal. Che’s here to provoke nerve after nerve and provide an #experience.
+
+Che’s woozy vocal maneuvers are something of a guide through the noise as he unfurls stuttered flows and TED Talk-style chants amidst the whirlwind of chaotic production. He’s essentially Costa from Project X, urging you to avoid anything that might ruin the high. On “Hex On My Chest, It’s Going Down,” he repeats motivational refrains (“It’s okay to be down, just get through it”) as a ticking time bomb of hi-hats and ragey synths lurk in the shadows. On other tracks, he disassembles pop filters and summons a childlike glee when flexing the capabilities of his armory and unleashing random digs at Lil Xan; it’s like watching a kid open presents on Christmas morning. The only time Che slows down and contemplates is on the nightmarish ballad “Children Shouldn’t Play With Dead Things,” where, in a deafening glare of synth pads, he cries out until the signal gets lost. On closer “My Favorite Color Is Red,” his final magic trick is flooding his voice under a sea of fuzzy bass until a spooky echo of screams slowly dissipates.
+
+If Che brought the same keen attention to detail to his songwriting that’s evident in his world-building, Sayso Says would feel fully realized. Most of the time, though, Che’s filling up the lyric sheet with generic “Hollywood girls” and bland boasts about being “cooler than” some imaginary foe. Take a rapper like Ken Carson, for example, who has transformed his sound in the last year by sketching out his hedonistic Atlanta lair with newly playful imagery. Without a Google search, you’d never imagine Che is from the same city. It’s clear on Sayso Says that Che knows immersive atmospheres will always draw listeners in. But in order to keep them there, he’ll need to flesh out the finer points.`
   },
 
   funhouse: {
-    title: 'funhouse',
-    body: `Write your funhouse article here.
+    title: 'FunHouse by prettifun',
+    body: `The rapper and producer’s maximalist songs mimic the hyperactive atmosphere of Nintendo side-scrollers. On his second album of the year, he pens baby-voiced rage-rap dense with uplifting sentiments.
 
-You can write multiple paragraphs.
+“The way that I rationalize FL Studio, you’ve got to think of it like a video game,” Prettifun recently told an interviewer. “Any time I make music on any DAW, I’m thinking of video games.” There’s a clear timbral connection between the hyperactive atmosphere of Nintendo side-scrollers and the 19-year-old rapper and producer’s music, which makes liberal use of stock sound-effect synths that resemble deployed power-ups. But the analogy goes deeper. He explores concepts with a hardcore completionist’s mindset, attempting to pack a project file with as many melodic phrases, quotable affirmations, and neuron-activating textures as possible before it all implodes. Since establishing himself in the Soundcloud rap underground with beat placements on two of che’s breakthrough singles (“Miley Cyrus” and “Pizza Time”) this spring, he’s capitalized on the moment with a pair of albums so densely packed with joy they have their own gravitational pull.
 
-Just leave a blank line between paragraphs.`
+He released the first of these, Pretti, in the summer—a largely self-produced affair that adheres to the aural template established by Pi’erre Bourne, Prettifun’s clearest influence. He transitions seamlessly between beats, pitch-shifting chiptune arpeggios like he’s an hour deep into an acid techno set. Bouncing on taut 808 thumps, these segues flex his creativity, but create noticeable dips in the frenzied energy, slowing the pulse a bit too much. But on his follow-up, FunHouse, Prettifun manages to maintain a consistent level of mania by having friends like Iankon and Ginseng take the reins as producers, letting each track stand alone as a discrete statement. The experiment pays off: On FunHouse, he comes into his own as a vocalist and personality, penning baby-voiced rage-rap that’s so uplifting, it’s transgressive, especially when compared to the Opium acolytes in adjacent lanes. Where others flex to fill space in a verse, Prettifun acts as an evangelist for his D.I.Y. ethic, shouting out supporters by name on “Z&S” and using the hook of “Feel Like Uzi” to remind listeners that they too can grab a pair of earbuds and start making music.
+
+That’s not to say there isn’t edge to the music. Tracks like the aforementioned “Feel Like Uzi” and “Fedswatchin” are slammed with punishing distortion that saturates their playful melodies, drawing sweetness to the surface like bruised fruit. The balance between bliss and brutality harkens back to the no-fi noise-pop of early-career Wavves and Cloud Nothings, replacing fuzz-blasted lead guitar with low-resolution chirps. No element of the mix is given particular emphasis, and the resulting wall of sound feels cathartic. The pitched-up sighs of relief he lets out as he trails off at the end of the bar feel just as vital as each of his optimistic calls to action. He’s comfortable swaddled in static, which allows him to explore the strange headspace of garnering online fame while still feeling stuck at home with “Funko Pops on the nightstand,” whimsical string arrangements flitting about the mix.
+
+On “Miss U Angie,” Prettifun shows that FunHouse’s positivity is more than just an aesthetic choice. Reflecting on losing his grandfather and aunt in short succession, he details his struggle to move forward before coming to an existential realization that “life is really hell but there’s meaning behind it.” In a subgenre of rap that tends to express emotional extremes, the track is refreshingly tender without being overwritten.
+
+Though his beat selection skews colorful and sometimes claustrophobic, Prettifun’s objective is to find order within the chaos, button-mashing his way around self-imposed obstacles. His work behind the boards may have put him on the map earlier this year, but it’s his songwriting that feels most vital in the underground’s current landscape. For a record released just weeks after the artist’s debut, FunHouse is fleshed-out and confident. It radiates vivid hues and personality in the face of those whose concept of “aura” is a thin shield of gloomy obscurity.`
   },
 
   culture: {
@@ -360,15 +370,15 @@ Just leave a blank line between paragraphs.`
 
 You can draw a line from Pi’erre Bourne’s spacey, pixelated beats on Playboi Carti’s self-titled mixtape to countless production choices of the last half-decade. To name two: flansie and Skimayne’s synth storm on Yeat’s “Gët Busy” and OK’s bruising bassline on OsamaSon’s “Fool.” For a couple years in the late 2010s, Pi’erre was one of the most innovative producers in hip-hop, concocting pure ear candy by layering sugary electronic melodies and silly soundbites over locomotive 808s. You can hear plenty of Atlanta in his beats, but albums like The Life of Pi’erre 4 sound more like he’s hotboxing a spaceship in the vein of Wiz Khalifa, Sledgren, and Cardo Got Wings.
 
-The next star in the lineage of futuristic chill might be Minneapolis producer tdf. A fixture of 2020s blown-out underground rap, he’s surely studied Pi’erre’s music like a sacred text. His great new album,*CULTURE, is full of similarly dramatic transitions, collagist sound design and hypnotic melodies that seem suspended in time. But tdf transcends Pi’erre’s sound by leaning into the swampiness, cranking up the low end, and scuffing up the mixes a bit more. He also leans harder into the ethos of a mixtape, playing conductor to a chorus of underground rappers. These songs were likely stitched together over email or Discord and assembled piecemeal, but they have the lived-in feel of a stoned hangout in the basement.
+The next star in the lineage of futuristic chill might be Minneapolis producer tdf. A fixture of 2020s blown-out underground rap, he’s surely studied Pi’erre’s music like a sacred text. His great new album, CULTURE, is full of similarly dramatic transitions, collagist sound design and hypnotic melodies that seem suspended in time. But tdf transcends Pi’erre’s sound by leaning into the swampiness, cranking up the low end, and scuffing up the mixes a bit more. He also leans harder into the ethos of a mixtape, playing conductor to a chorus of underground rappers. These songs were likely stitChed together over email or Discord and assembled piecemeal, but they have the lived-in feel of a stoned hangout in the basement.
 
 Even with all the vocalists in the mix, the star of the show here is tdf, who fits together drums, melodies and samples into chugging, noisy dreamscapes. A flip of a Frank Ocean Tumblr classic becomes the gleefully twitchy “Numb” with jssr. On the next song, “Stamped,” tdf cuts up on a keyboard as 1oneam deadpans sweet nothings. Like the artists he’s influenced by, it’s hard not to mention “vibes” when talking about this music—zone out and let this tape’s hazy synth clouds wash over you. Key to his beat construction are bits of found sound, which are sometimes so sticky and surprising they’re like mini hooks. Like Pi’erre Bourne, he loves animal sounds, lion roars especially, but he can get even weirder; on “Still My Patna” with ATL Smook, he punctuates bars with a sample of Dragonball Z character Goku screaming.
 
-CULTURE could use even more of this cheekiness. I miss the irreverence of his 2023 album BLUEPRINT, where he spams actual audio snippets of salty haters saying things like, “N\*\*\*a put somebody named Spoof on his tape; that is the craziest shit I ever seen, bro.” (Justice for Spoof; he slid on “Bands Gone!”) CULTURE has narration, too, but this time it’s from an aggravating uncle who sounds like he was given zero guidance on what to talk about.
+CULTURE could use even more of this Cheekiness. I miss the irreverence of his 2023 album BLUEPRINT, where he spams actual audio snippets of salty haters saying things like, “N\*\*\*a put somebody named Spoof on his tape; that is the craziest shit I ever seen, bro.” (Justice for Spoof; he slid on “Bands Gone!”) CULTURE has narration, too, but this time it’s from an aggravating uncle who sounds like he was given zero guidance on what to talk about.
 
 Speaking of Spoof: The rappers on this tape range from mythic pulls from tdf’s inner sanctum (omgkeon, NYM Riz) to Hyperpop Daily has-beens (Dom Corleo) to artists who might blow up (1oneam and the actual white rapper of the moment, Okaymar). That parity is refreshing, it reminds me of an old DJ Clue mixtape that might’ve put you on to someone cool. They largely coast on the same handful of melodic flows, shrugged-off flexes, and vocal textures, all loosely stemming from the styles of Duwap Kaine and Izaya Tiji. Some of them have their moments—Okaymar skates all across “Face Card,” BenjiCold sounds delirious on “Rave”—but CULTURE is not a talent show. They seem aligned on curating a specific vibe here, one that’s communal, bantering, and relaxed like a group chat. Like a DJ mix, the edges of songs melt together via pristine pitch-shifting and beat-matching. It’s rare to come across a producer-led compilation tape that has such a focused collective vision.
 
-There is one stretch, about halfway through CULTURE, that will break most brains on impact: the suite of skull-crushing, no-Auto-Tune tracks helmed by wildkarduno, Smokingskul and thr33, whose raucous chemistry brings to mind an image of Ed, Edd n Eddy. It’s all gnarly, chattering 808s and scalding, sermon-esque raps that might grate on your ears but also would’ve made DMX proud. Zoomer genre taxonomists often call it “dark plugg,” although in a Fader interview, tdf dismissed that name for it entirely. However you categorize it, his work on these five beats is wonderfully disgusting, particularly “Cassava Leaf,” which sounds like entering the eye of a malware storm. Just when you thought tdf’s bag was pillowy, post-Pi’erre bliss, he inspires thr33 to release his inhibitions and full-on black out: “tdf beat, you know I’m finna preach.” Even though CULTURE is all about setting a mood, it also showcases the rising producer’s tantalizing range.`
+There is one stretch, about halfway through CULTURE, that will break most brains on impact: the suite of skull-crushing, no-Auto-Tune tracks helmed by wildkarduno, Smokingskul and thr33, whose raucous Chemistry brings to mind an image of Ed, Edd n Eddy. It’s all gnarly, chattering 808s and scalding, sermon-esque raps that might grate on your ears but also would’ve made DMX proud. Zoomer genre taxonomists often call it “dark plugg,” although in a Fader interview, tdf dismissed that name for it entirely. However you categorize it, his work on these five beats is wonderfully disgusting, particularly “Cassava Leaf,” which sounds like entering the eye of a malware storm. Just when you thought tdf’s bag was pillowy, post-Pi’erre bliss, he inspires thr33 to release his inhibitions and full-on black out: “tdf beat, you know I’m finna preach.” Even though CULTURE is all about setting a mood, it also showcases the rising producer’s tantalizing range.`
   },
 
   '1oneam': {
@@ -390,12 +400,18 @@ Just leave a blank line between paragraphs.`
   },
 
   halo: {
-    title: 'halo',
-    body: `Write your halo article here.
+    title: 'HALO by Tiffany Day',
+    body: `The songwriter and producer’s second album pairs bedroom-pop vulnerability with electroclash chaos to capture the emotional overload of growing up.
 
-You can write multiple paragraphs.
+For all we wax poetic about youth, would any of us be brave enough to actually go back and relive it? Scroll through Snapchat memories or re-read teenage diaries and see if you could survive it again: breaking up with boyfriends because you thought you weren’t good enough for them; coughing up blunt smoke to impress older kids; awkwardly lingering at parties and watching everyone else to try to figure out who you were.
 
-Just leave a blank line between paragraphs.`
+Such is the anti-nostalgia of Tiffany Day. In interviews, the 26-year-old electro-pop artist and producer has referenced growing up as one of few Asian teenagers in Wichita, Kansas, and feeling perpetually nerdy and uncool. As HALO, her second album, attests, maybe we never really leave high school; here, Day takes these growing pains and supercharges them with the sugary sounds of electroclash. “AMERICAN GIRL” lurches with quavering synths, shy as wallflowers, as Day confesses: “Now I’m so anxious at the function, getting fucked up on some shit/I never planned on even trying, I just wanted to fit in.” And while “DOIT4ME”, on first listen, sounds like a deep-fried ode to getting slizzard—all pulsating four-on-the-floor, obliterating walls of scuzzy supersaw synths, and tweaked-out cooing—it’s really meant for the girls hiding behind their phones at the party, nervously fiddling between the Find My and Settings apps (“It’s so funny I won’t look at my name/Lit up on my phone screen”).
+
+In Day’s hands, electroclash hallmarks—crunchy McDonald’s Sprite electronica, chopped vocals, brain-tingling overstimulation—are beamed like a laser onto teen angst, frying up hormones into sizzling overdrive. The troubles she tackles on HALO are often small, but she cranks up the volume to magnify them—mirroring the emotional overload of growing up, where what matters is not the existential weight of these experiences but how overwhelming and real they feel. On “PRETTY4U,” Day’s voice is drenched in Auto-Tune fuzz as she promises she can be pretty too; it’s the sonic equivalent of aggressively FaceTuning your selfies while wondering if second puberty is actually a thing. “COPYCAT” finds Day idolizing the cool older girl—the one with the pretty braids, knocking back shots on a Sunday like it’s nothing—and contemplating what it’d be like to copy her. Yet right when Day is on the cusp of saying so—“I just wanna be your…”—her voice blitzes out into a cyclone of chiptune glitches. When you’re young, you can’t always express exactly what it is you want; all you know is that you want something.
+
+Day first got her start as a bedroom-pop artist, and HALO marks a pivot into electronic music. The move has prompted a flurry of skepticism and controversy—including an accusation of plagiarism—in a scene wary of trend-hopping, post-Brat opportunists. Yet HALO feels both like a new exploration and an extension of Day’s perennial bedroom-pop sensibilities, and you can hear the DNA of earlier projects coursing through her new album’s coming-of-age confessionals. Day approaches medication, her struggles with OCD, messy breakups, and new therapists with a diaristic immediacy: This is Olivia Rodrigo for the kids vaping in the bathroom and crashing out on Instagram Reels comments sections. At times, the songwriting can veer into sounding juvenile, like the glacial trap-inflected “TELL ME WHAT I DID”, whose lyrics—“What a fucking switch/Kiss me on my lips/Then you fuck a bitch/I was on a trip, you were in her hips”—come off like the edgy finsta poetry of someone who’s just learned to curse.
+
+Still, at its best, HALO wields electroclash’s chaos to capture the blown-out excesses of youth, where every emotion feels like you’re experiencing it for the first time. Album standout “SAME LA” opens with a cutesy ahem—functionally a teen pop-rock record-scratch of “You're probably wondering how I got here”—before Day eventually chants: “I’m scared to talk talk talk to you/’Cause my brain thinks everyone hates me.” Swirls of synths follow like a churning whirlpool of insecurity. Yet by the end, the song explodes into a crushing wall of sound, Day’s voice spawning in triples above a screeching electronica bed. You can’t talk through this; you can barely think. All you can do is feel everything while you slowly become who you’re meant to be.`
   }
 };
 
